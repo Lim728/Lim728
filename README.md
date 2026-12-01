@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Lim728/Lim728/c1c10d18575d477f37b51e2cc0ee10be2020660a/assets/dashboard.svg" alt="Lim728 developer dashboard — automatically updated statistics" width="840">
+<img src="https://raw.githubusercontent.com/Lim728/Lim728/4d62e7f0c85f2635edfa205075670c683cac174c/assets/dashboard.svg" alt="Lim728 developer dashboard — automatically updated statistics" width="840">
 
 </div>
 
