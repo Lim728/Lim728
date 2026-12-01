@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate dashboard
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
         run: python3 scripts/update_dashboard.py
       - name: Publish dashboard
         run: |
