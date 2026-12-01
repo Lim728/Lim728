@@ -12,7 +12,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Generate dashboard
         env:
           GH_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
@@ -21,7 +21,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/dashboard.svg
+          version=$(sha256sum assets/dashboard.svg | cut -c1-16)
+          sed -i -E "s@src=\"(https://raw.githubusercontent.com/Lim728/Lim728/main/)?assets/dashboard.svg(\?v=[a-zA-Z0-9_-]+)?\"@src=\"https://raw.githubusercontent.com/Lim728/Lim728/main/assets/dashboard.svg?v=$version\"@" README.md
+          git add assets/dashboard.svg README.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore: refresh developer dashboard"
           git push
