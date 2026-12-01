@@ -8,7 +8,7 @@
 
 <div align="center">
 
-<p><a href="https://nps.georgewu.top/plugins.php?id=ai-cli-notifier"><img src="https://raw.githubusercontent.com/Lim728/Lim728/0b63de3aa5210b135357f436743cbd0ff8e2462f/assets/ai-status-aligned.svg" alt="AI CLI Notifier — Released — Plugin market" width="840"></a></p>
+<p><a href="https://nps.georgewu.top/plugins.php?id=ai-cli-notifier"><img src="https://raw.githubusercontent.com/Lim728/Lim728/c9010f72336a12fa2d242f476f0bd241b5341491/assets/ai-status-aligned.svg" alt="AI CLI Notifier — Released — Plugin market" width="840"></a></p>
 <p><img src="https://raw.githubusercontent.com/Lim728/Lim728/0b63de3aa5210b135357f436743cbd0ff8e2462f/assets/weather-liquid-glass.svg" alt="Weather Liquid Glass — In development" width="840"></p>
 <p><a href="https://github.com/Lim728/Douyin-Ambient-Light"><img src="https://raw.githubusercontent.com/Lim728/Lim728/0b63de3aa5210b135357f436743cbd0ff8e2462f/assets/ambient-light-aligned.svg" alt="Douyin Ambient Light — Open source — GitHub repository" width="840"></a></p>
 
