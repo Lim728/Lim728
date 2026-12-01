@@ -4,12 +4,16 @@
 
 </div>
 
-## Project Monitor
+### Project Monitor
 
-| Project | Focus | Status |
-| :--- | :--- | :--- |
-| **[AI 状态岛 · AI Status Island](https://nps.georgewu.top/plugins.php?id=ai-cli-notifier)** | AI development tool status monitoring | 🟢 Released |
-| **Liquid Glass** | Adaptive glass effects and visual materials | 🟡 In development |
-| **[Douyin Ambient Light](https://github.com/Lim728/Douyin-Ambient-Light)** | Ambient lighting | 🔵 Open source |
+<div align="center">
 
-<sub>Project statuses are manually maintained. Dashboard statistics and automatic synchronization are not enabled yet.</sub>
+<a href="https://nps.georgewu.top/plugins.php?id=ai-cli-notifier"><img src="assets/ai-status.svg" alt="AI Status Island — Released — Plugin market" width="840"></a>
+
+<img src="assets/liquid-glass.svg" alt="Liquid Glass — In development" width="840">
+
+<a href="https://github.com/Lim728/Douyin-Ambient-Light"><img src="assets/ambient-light.svg" alt="Douyin Ambient Light — Open source — GitHub repository" width="840"></a>
+
+<sub>Project overview · Manually maintained statuses</sub>
+
+</div>
