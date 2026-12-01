@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/dashboard.svg" alt="Lim728 developer dashboard — static interface preview" width="840">
+<img src="https://raw.githubusercontent.com/Lim728/Lim728/main/assets/dashboard.svg?v=private-sync-1" alt="Lim728 developer dashboard — automatically updated statistics" width="840">
 
 </div>
 
