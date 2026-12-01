@@ -6,6 +6,8 @@ from xml.sax.saxutils import escape
 
 USER = "Lim728"
 TOKEN = os.environ.get("GH_TOKEN")
+if not TOKEN:
+    raise SystemExit("Dashboard token missing")
 TEMPLATE = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"840\" height=\"270\" viewBox=\"0 0 840 270\">\n<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#e6edf3}.muted{fill:#8b949e}.accent{fill:#58a6ff}.bg{fill:#0d1117}.panel{fill:#161b22;stroke:#30363d}@media(prefers-color-scheme:light){text{fill:#1f2328}.muted{fill:#57606a}.accent{fill:#0969da}.bg{fill:#ffffff}.panel{fill:#f6f8fa;stroke:#d0d7de}}</style>\n<rect class=\"bg\" x=\"1\" y=\"1\" width=\"838\" height=\"268\" rx=\"16\" stroke=\"#8b949e\" stroke-opacity=\".35\"/>\n<text x=\"24\" y=\"42\" font-size=\"30\" font-weight=\"700\">Lim728</text>\n<text x=\"24\" y=\"67\" class=\"muted\" font-size=\"14\">Software development · AI-assisted engineering</text>\n<text x=\"816\" y=\"38\" text-anchor=\"end\" class=\"muted\" font-size=\"12\" letter-spacing=\"2\">DEVELOPER DASHBOARD</text>\n<rect class=\"panel\" x=\"24\" y=\"88\" width=\"256\" height=\"76\" rx=\"9\"/><text x=\"40\" y=\"111\" class=\"muted\" font-size=\"13\">Public repositories</text><text x=\"40\" y=\"145\" class=\"accent\" font-size=\"26\" font-weight=\"600\">—</text><rect class=\"panel\" x=\"292\" y=\"88\" width=\"256\" height=\"76\" rx=\"9\"/><text x=\"308\" y=\"111\" class=\"muted\" font-size=\"13\">Total commits</text><text x=\"308\" y=\"145\" class=\"accent\" font-size=\"26\" font-weight=\"600\">—</text><rect class=\"panel\" x=\"560\" y=\"88\" width=\"256\" height=\"76\" rx=\"9\"/><text x=\"576\" y=\"111\" class=\"muted\" font-size=\"13\">Last activity</text><text x=\"576\" y=\"145\" class=\"accent\" font-size=\"26\" font-weight=\"600\">—</text>\n<rect class=\"panel\" x=\"24\" y=\"176\" width=\"792\" height=\"62\" rx=\"9\"/>\n<text x=\"40\" y=\"199\" font-size=\"14\" font-weight=\"600\">Language distribution</text>\n<rect x=\"40\" y=\"211\" width=\"760\" height=\"7\" rx=\"3.5\" fill=\"#8b949e\" opacity=\".2\"/>\n<text x=\"800\" y=\"199\" text-anchor=\"end\" class=\"muted\" font-size=\"12\">Awaiting data</text>\n<text x=\"24\" y=\"255\" class=\"muted\" font-size=\"11\">UI preview · Automatic synchronization not enabled</text>\n</svg>"
 def pages(path, **params):
     url = "https://api.github.com" + path + "?" + urllib.parse.urlencode(dict(params, per_page=100))
@@ -19,7 +21,8 @@ def pages(path, **params):
             match = re.search(r'<([^>]+)>; rel="next"', links)
             url = match.group(1) if match else None
 
-repos = [r for page in pages("/users/"+USER+"/repos", type="owner") for r in page if not r["private"]]
+repos = [r for page in pages("/user/repos", affiliation="owner", visibility="all") for r in page if r["owner"]["login"].lower() == USER.lower()]
+public_count = sum(not r["private"] for r in repos)
 commits = set()
 latest = None
 langs = Counter()
@@ -51,7 +54,7 @@ def age(date):
     if days < 365: return f"{days//30}mo ago"
     return f"{days//365}y ago"
 svg = TEMPLATE
-for value in [str(len(repos)), f"{len(commits):,}", age(latest)]:
+for value in [str(public_count), f"{len(commits):,}", age(latest)]:
     svg = svg.replace(">—</text>", ">"+escape(value)+"</text>", 1)
 colors = {"C#":"#178600","JavaScript":"#f1e05a","TypeScript":"#3178c6","Python":"#3572A5","HTML":"#e34c26","CSS":"#563d7c","C++":"#f34b7d","C":"#555555","Shell":"#89e051","PHP":"#4F5D95","Java":"#b07219","Rust":"#dea584"}
 total = sum(langs.values())
@@ -69,6 +72,6 @@ for i,(name,n) in enumerate(parts):
 svg=svg.replace('<text x="800" y="199"', ''.join(extra)+'<text x="800" y="199"')
 svg=svg.replace("Awaiting data",f"{len(langs)} languages")
 stamp=now.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
-svg=svg.replace("UI preview · Automatic synchronization not enabled",f"Last synchronized · {stamp} UTC+8 · Public projects only")
+svg=svg.replace("UI preview · Automatic synchronization not enabled",f"Last synchronized · {stamp} UTC+8 · Public + private activity")
 Path("assets/dashboard.svg").write_text(svg,encoding="utf-8")
-print(f"Updated: {len(repos)} public repositories, {len(commits)} authored commits")
+print(f"Updated: {public_count} public repositories, {len(commits)} authored commits")
