@@ -21,9 +21,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          version=$(sha256sum assets/dashboard.svg | cut -c1-16)
-          sed -i -E "s@src=\"(https://raw.githubusercontent.com/Lim728/Lim728/main/)?assets/dashboard.svg(\?v=[a-zA-Z0-9_-]+)?\"@src=\"https://raw.githubusercontent.com/Lim728/Lim728/main/assets/dashboard.svg?v=$version\"@" README.md
-          git add assets/dashboard.svg README.md
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: refresh developer dashboard"
+          git add assets/dashboard.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh developer dashboard"
+          fi
+          version=$(git log -1 --format=%H -- assets/dashboard.svg)
+          sed -i -E "s@src=\"[^\"]*assets/dashboard.svg[^\"]*\"@src=\"https://raw.githubusercontent.com/Lim728/Lim728/$version/assets/dashboard.svg\"@" README.md
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh dashboard image reference"
+          fi
           git push
