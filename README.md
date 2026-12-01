@@ -8,11 +8,11 @@
 
 <div align="center">
 
-<a href="https://nps.georgewu.top/plugins.php?id=ai-cli-notifier"><img src="assets/ai-status.svg" alt="AI Status Island — Released — Plugin market" width="840"></a>
+<a href="https://nps.georgewu.top/plugins.php?id=ai-cli-notifier"><img src="assets/ai-status.svg?v=2" alt="AI Status Island — Released — Plugin market" width="840"></a>
 
-<img src="assets/liquid-glass.svg" alt="Liquid Glass — In development" width="840">
+<img src="assets/liquid-glass.svg?v=2" alt="Liquid Glass — In development" width="840">
 
-<a href="https://github.com/Lim728/Douyin-Ambient-Light"><img src="assets/ambient-light.svg" alt="Douyin Ambient Light — Open source — GitHub repository" width="840"></a>
+<a href="https://github.com/Lim728/Douyin-Ambient-Light"><img src="assets/ambient-light.svg?v=2" alt="Douyin Ambient Light — Open source — GitHub repository" width="840"></a>
 
 <sub>Project overview · Manually maintained statuses</sub>
 
