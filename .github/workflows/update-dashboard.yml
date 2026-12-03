@@ -1,8 +1,6 @@
 name: Update Developer Dashboard
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -11,24 +9,29 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: Generate dashboard
         env:
           GH_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
         run: python3 scripts/update_dashboard.py
-      - name: Publish dashboard
+      - name: Publish latest dashboard snapshot
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/dashboard.svg
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh developer dashboard"
-          fi
-          version=$(git log -1 --format=%H -- assets/dashboard.svg)
-          sed -i -E "s@src=\"[^\"]*assets/dashboard.svg[^\"]*\"@src=\"https://raw.githubusercontent.com/Lim728/Lim728/$version/assets/dashboard.svg\"@" README.md
-          git add README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh dashboard image reference"
-          fi
-          git push
+          test -s assets/dashboard.svg
+          # Use a separate index and a parentless commit; never rewrite main.
+          branch=refs/heads/dashboard-data
+          old=$(git ls-remote --heads origin "$branch" | cut -f1)
+          index=$(mktemp)
+          rm -f "$index"
+          trap 'rm -f "$index"' EXIT
+          export GIT_INDEX_FILE="$index"
+          git read-tree --empty
+          git add -- assets/dashboard.svg
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "chore: publish latest dashboard snapshot")
+          git push --force-with-lease="$branch:$old" origin "$commit:$branch"
